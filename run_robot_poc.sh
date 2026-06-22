@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
-
 set -e
 
-# Go to ROS workspace
-cd ~/ros2_ws
+# Go to the folder where this script lives
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# Load ROS2 and your workspace
+# Source ROS and your workspace
 source /opt/ros/jazzy/setup.bash
 source ~/ros2_ws/install/setup.bash
 
-# Run robot arm proof of concept
-python3 ~/ros2_ws/src/experimental_environment_poc/scripts/simple_robot_arm_poc.py \
-  --action /arm_controller/follow_joint_trajectory
+# Run the robot PoC script with normal ROS Python, not the GUI venv Python
+cd "$SCRIPT_DIR"
+/usr/bin/python3 "$SCRIPT_DIR/scripts/simple_robot_arm_poc.py"

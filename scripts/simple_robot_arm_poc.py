@@ -111,7 +111,7 @@ def main():
 
     parser.add_argument(
         "--action",
-        default="/joint_trajectory_controller/follow_joint_trajectory",
+        default="/arm_controller/follow_joint_trajectory",
         help="Trajectory action name"
     )
 
